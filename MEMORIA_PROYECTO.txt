@@ -1,0 +1,143 @@
+================================================================================
+ MEMORIA DEL PROYECTO: Comunicación WA Grupo Flash
+================================================================================
+
+1. DESCRIPCIÓN GENERAL
+----------------------
+Plataforma web modular para gestionar envíos de mensajes de WhatsApp a través
+de OpenWA, integrando datos desde un ERP existente. Permite administrar
+múltiples números telefónicos WhatsApp, automatizar notificaciones de estado
+de envíos, y ocultar el uso de la herramienta ante detecciones de Meta.
+
+2. STACK TECNOLÓGICO
+--------------------
+- Frontend: HTML5, CSS3 (responsivo, tema claro/oscuro), JavaScript vanilla
+- Backend: PHP 8.1 (sin frameworks, vanilla)
+- Base de datos: MySQL/MariaDB
+- API externa: OpenWA (WhatsApp Gateway)
+- Servidor: Inmotion hosting (compatible)
+
+3. ARQUITECTURA
+---------------
+/
+├── index.php              # Router principal (front controller)
+├── install.php            # Instalador inicial (crea tablas, configuración)
+├── .htaccess              # Reglas de reescritura Apache
+├── config/
+│   ├── database.php       # Configuración BD local
+│   ├── app.php            # Configuración general de la app
+│   └── schema.sql         # Esquema de base de datos
+├── lib/
+│   ├── Database.php       # Conexión PDO y consultas
+│   ├── Router.php         # Enrutador simple
+│   ├── Session.php        # Gestión de sesiones PHP
+│   ├── OpenWA.php         # Integración con API OpenWA
+│   ├── AntiDetection.php  # Lógica de ofuscación y humanización
+│   ├── ERPSync.php        # Sincronización con ERP externo
+│   ├── Logger.php         # Sistema de logging
+│   └── Validator.php      # Validación de datos
+├── api/
+│   ├── devices.php        # CRUD dispositivos WhatsApp
+│   ├── messages.php       # Envío y gestión de mensajes
+│   ├── qr.php             # Generación QR para conexión
+│   ├── erp.php            # Configuración ERP
+│   ├── antidectection.php # Configuración anti-detección
+│   ├── stats.php          # Estadísticas
+│   └── auth.php           # Autenticación de usuario
+├── templates/
+│   ├── layout/
+│   │   ├── header.php     # Cabecera con nav
+│   │   ├── footer.php     # Pie de página
+│   │   └── sidebar.php    # Menú lateral
+│   ├── dashboard.php      # Panel principal
+│   ├── devices.php        # Gestión de dispositivos
+│   ├── device-connect.php # Conexión QR de dispositivo
+│   ├── messages.php       # Envío de mensajes
+│   ├── erp-config.php     # Configuración ERP
+│   ├── anti-detection.php # Configuración anti-detección
+│   ├── login.php          # Inicio de sesión
+│   └── settings.php       # Configuración general
+├── assets/
+│   ├── css/
+│   │   ├── style.css      # Estilos principales
+│   │   ├── dark.css       # Tema oscuro
+│   │   └── responsive.css # Media queries
+│   ├── js/
+│   │   ├── app.js         # Lógica principal
+│   │   ├── devices.js     # Gestión dispositivos
+│   │   ├── qr.js          # Lector QR
+│   │   └── theme.js       # Cambio tema claro/oscuro
+│   └── img/               # Imágenes e iconos
+└── logs/                   # Archivos de log (con .htaccess para proteger)
+
+4. BASE DE DATOS (MySQL)
+------------------------
+Tablas principales:
+- wa_usuarios          -> Usuarios del sistema
+- wa_dispositivos      -> Dispositivos/números WhatsApp vinculados
+- wa_mensajes          -> Historial de mensajes enviados
+- wa_config_erp        -> Configuración conexión ERP
+- wa_condiciones_envio -> Reglas condicionales de envío
+- wa_sinonimos         -> Diccionario de sinónimos para ofuscación
+- wa_configuracion     -> Configuración general (delays, etc.)
+- wa_logs              -> Registro de actividades
+
+5. MÓDULOS FUNCIONALES
+----------------------
+5.1. Autenticación de dispositivos
+     - Generación de QR via OpenWA API
+     - Vinculación de números como dispositivos independientes
+     - Almacenamiento de session_id, token, estado
+
+5.2. Panel de gestión de dispositivos
+     - Listado con estado, fecha, contadores
+     - Indicadores visuales (conectado/desconectado)
+
+5.3. Módulo anti-detección
+     - Delay variable configurable (mín/máx)
+     - Humanización: banco de plantillas de mensajes
+     - Reemplazo de palabras con sinónimos
+     - Reordenamiento de palabras
+
+5.4. Configuración de conexión ERP
+     - Formulario dinámico para datos de conexión
+     - Mapeo de columnas: teléfono, estado, pieza
+     - Reglas condicionales: SI estado=X ENTONCES mensaje=Y
+
+5.5. Envío dinámico
+     - Integración con OpenWA
+     - Respeto de delays y reglas de ofuscación
+     - Menú interactivo con historial de estados
+     - Identificación de números de pieza
+
+6. DISEÑO Y UX
+--------------
+- Tema claro/oscuro con localStorage para persistencia
+- Interfaz moderna con tarjetas, gradientes, sombras
+- Navegación lateral responsiva
+- Tablas con búsqueda y ordenamiento
+- Notificaciones toast para feedback
+- Indicadores de carga y estados
+
+7. SEGURIDAD
+------------
+- Sesiones PHP con regeneración de ID
+- CSRF tokens en formularios
+- Escape de output (htmlspecialchars)
+- Prepared statements para BD
+- Validación de entrada de datos
+- Logging de eventos de seguridad
+- .htaccess para proteger directorios sensibles
+
+8. INSTALACIÓN EN INMOTION
+--------------------------
+1. Subir todos los archivos vía FTP
+2. Ejecutar install.php desde el navegador
+3. Configurar conexión a BD
+4. Crear usuario administrador
+5. Configurar API Key de OpenWA
+6. ¡Listo!
+
+================================================================================
+ VERSIÓN: 1.0.0 | CREADO: Julio 2026
+================================================================================

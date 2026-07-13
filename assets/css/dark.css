@@ -1,0 +1,42 @@
+/* ===========================================================================
+   TEMA OSCURO - Comunicación WA Grupo Flash
+   =========================================================================== */
+
+html[data-tema="oscuro"], 
+@media (prefers-color-scheme: dark) {
+    html:not([data-tema="claro"]) {
+        --bg: #0f172a;
+        --bg-card: #1e293b;
+        --bg-sidebar: #0f172a;
+        --bg-topbar: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-sidebar: #94a3b8;
+        --text-sidebar-active: #f1f5f9;
+        --border: #334155;
+        --border-light: #1e293b;
+        --primary-light: #1e3a5f;
+        --shadow: 0 1px 3px rgba(0,0,0,0.3);
+        --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+        --shadow-lg: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .stat-card:hover { border-color: var(--primary); }
+    .table tr:hover td { background: rgba(255,255,255,0.03); }
+    .btn-outline { border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: rgba(255,255,255,0.05); }
+    
+    .badge-success { background: #064e3b; color: #6ee7b7; }
+    .badge-danger { background: #7f1d1d; color: #fca5a5; }
+    .badge-warning { background: #78350f; color: #fcd34d; }
+    .badge-info { background: #1e3a5f; color: #93c5fd; }
+
+    .qr-instructions { background: #0f172a; }
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+}
+
+html[data-tema="claro"] .icon-sun { display: block; }
+html[data-tema="claro"] .icon-moon { display: none; }
+html[data-tema="oscuro"] .icon-sun { display: none; }
+html[data-tema="oscuro"] .icon-moon { display: block; }

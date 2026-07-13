@@ -1,0 +1,1 @@
+open("lib/AntiDetection.php","w",encoding="utf-8").write(open("lib/_code.txt","r",encoding="utf-8").read())
